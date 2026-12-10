@@ -59,6 +59,13 @@
   function seg(t, a, b) { return ease((t - a) / (b - a)); }
   function lerp(a, b, k) { return a + (b - a) * k; }
   function angleTo(fx, fy, tx, ty) { return Math.atan2(ty - (fy - 21), tx - fx); }
+  // keep the pointing arm clear of the head and torso: never steeper than ~50 degrees
+  function natural(a) {
+    var side = Math.cos(a) >= 0 ? 1 : -1;
+    var elev = Math.atan2(Math.sin(a), Math.abs(Math.cos(a)));
+    elev = Math.max(-0.55, Math.min(0.95, elev));
+    return side > 0 ? elev : Math.PI - elev;
+  }
   function lerpAngle(a, b, k) {
     var d = b - a;
     while (d > Math.PI) d -= 2 * Math.PI;
@@ -80,7 +87,7 @@
       var tgt = figs[f.target];
       var blameA = angleTo(f.x, f.y, tgt.x, tgt.y - 40);
       var centerA = angleTo(f.x, f.y, CENTER.x, CENTER.y);
-      var a = lerpAngle(blameA, centerA, turn);
+      var a = natural(lerpAngle(natural(blameA), natural(centerA), turn));
 
       // a jab now and then while blaming, with its own rhythm
       var pulse = Math.max(0, Math.sin(2 * Math.PI * (time * f.freq + f.phase)));
