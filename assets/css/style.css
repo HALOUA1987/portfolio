@@ -6,7 +6,7 @@
   --ink-2: #4a4f59;
   --muted: #7a7f88;
   --line: #e3ded3;
-  --accent: #d9640b;
+  --accent: #1e5b6e;
   --accent-ink: #ffffff;
   --chip: #ffffff;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
@@ -22,7 +22,7 @@
   --ink-2: #b9bcc3;
   --muted: #8b9099;
   --line: #2b2f36;
-  --accent: #f08a3a;
+  --accent: #9cc7c4;
   --accent-ink: #16181d;
   --chip: #f4f2ee;
 }
@@ -157,11 +157,12 @@ h3 { font-size: 21px; line-height: 1.3; margin: 0 0 14px; }
 
 /* beliefs */
 .band { background: var(--band); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.beliefs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; }
-.beliefs blockquote {
-  margin: 0; padding-left: 20px; border-left: 3px solid var(--accent);
-  font-family: var(--serif); font-size: 23px; line-height: 1.35;
-}
+.beliefs { list-style: none; counter-reset: belief; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 56px; }
+.beliefs li { counter-increment: belief; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px;
+  font-family: var(--serif); font-size: 22px; line-height: 1.4; }
+.beliefs li::before { content: "0" counter(belief); font-family: var(--sans); font-size: 13px; font-weight: 600;
+  letter-spacing: .08em; color: var(--accent); padding-top: 8px; }
 
 /* milestones */
 .milestones { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
